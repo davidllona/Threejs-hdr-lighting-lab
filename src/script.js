@@ -5,6 +5,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js'
 import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js'
+import { createClock, startLoop, closeGuiOnSmallScreens, disposeOnExit, watchLoading } from './demo.js'
+
+watchLoading()
 
 /**
  * Loaders
@@ -22,6 +25,7 @@ const textureLoader = new THREE.TextureLoader()
  */
 // Debug
 const gui = new GUI()
+closeGuiOnSmallScreens(gui)
 const global = {}
 
 // Canvas
@@ -170,7 +174,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const clock = createClock()
 const tick = () =>
 {
     // Time
@@ -189,9 +193,7 @@ const tick = () =>
 
     // Render
     renderer.render(scene, camera)
-
-    // Call tick again on the next frame
-    window.requestAnimationFrame(tick)
 }
 
-tick()
+startLoop(tick)
+disposeOnExit(renderer, scene, [cubeRenderTarget])

@@ -1,5 +1,7 @@
 # threejs-hdr-lighting-lab
 
+![Flight helmet and a metallic torus knot lit by an environment map](static/og.jpg)
+
 Physically based rendering (PBR) lighting lab built with Three.js to understand HDR environment maps, reflections and tone mapping.
 
 ## Live Demo
